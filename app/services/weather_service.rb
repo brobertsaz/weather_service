@@ -3,15 +3,27 @@ class WeatherService
 
   def initialize(location_params)
     @location_params = location_params
+    @results_cached = false
   end
 
   def forecast
     @params = geocode_location_params
-    data = fetch_weather_data
+    cache_key = "forecast_#{@location_params}"
+
+    @results_cached = Rails.cache.exist?(cache_key)
+
+    data = Rails.cache.fetch(cache_key, expires_in: 30.minutes) do
+      fetch_weather_data
+    end
+
     return nil unless data
 
     formatted_data = normalize_forecast_data(data)
     formatted_data
+  end
+
+  def using_cached_data?
+    @results_cached
   end
 
   private

@@ -1,19 +1,27 @@
-<div class="mt-5">
-  <div class="row">
-    <h3>Todays weather for <%= @forecast[:zipcode] %></h3>
-    <p>Current: <%= @forecast[:current_temp] %><%= @forecast[:temp_unit] %></p>
-    <p>Today's High: <%= @forecast[:high] %><%= @forecast[:temp_unit] %></p>
-    <p>Today's Low: <%= @forecast[:low] %><%= @forecast[:temp_unit] %></p>
-  </div>
+<% if @forecast %>
+  <div class="mt-5">
+    <div class="row">
+      <h3>
+        Todays weather for <%= @forecast[:zipcode] %>
+        <%= @cached_data ? "(cached data)" : '' %>
+      </h3>
+      <p>Current: <%= @forecast[:current_temp] %><%= @forecast[:temp_unit] %></p>
+      <p>Today's High: <%= @forecast[:high] %><%= @forecast[:temp_unit] %></p>
+      <p>Today's Low: <%= @forecast[:low] %><%= @forecast[:temp_unit] %></p>
+    </div>
 
-  <div class="row">
-    <h3>7-Day Forecast</h3>
-    <% @forecast[:extended].each do |day| %>
-      <p>
-        <%= day[:date] %>:
-        High <%= day[:high] %><%= @forecast[:temp_unit] %> /
-        Low <%= day[:low] %><%= @forecast[:temp_unit] %>
-      </p>
-    <% end %>
+    <div class="row">
+      <h3>7-Day Forecast</h3>
+      <% @forecast[:extended].each do |day| %>
+        <p>
+          <%= day[:date] %>:
+          High <%= day[:high] %><%= @forecast[:temp_unit] %> /
+          Low <%= day[:low] %><%= @forecast[:temp_unit] %>
+        </p>
+      <% end %>
+    </div>
   </div>
-</div>
+<% else %>
+  <h3>No forecast data available</h3>
+<% end %>
+<%= link_to 'Home', root_path %>
