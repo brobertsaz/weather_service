@@ -23,7 +23,8 @@ class WeatherService
       high: data.dig('daily', 'temperature_2m_max', 0),
       low: data.dig('daily', 'temperature_2m_min', 0),
       location: data['timezone'],
-      extended: build_extended_forecast(data)
+      extended: build_extended_forecast(data),
+      zipcode: @location_params
     }
   end
 

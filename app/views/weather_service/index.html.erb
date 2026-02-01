@@ -1,2 +1,9 @@
-<h1>WeatherService#index</h1>
-<p>Find me in app/views/weather_service/index.html.erb</p>
+<h1 class="my-3">Weather Service</h1>
+<div class="row">
+  <h4>Enter a Zipcode to get weather data</h4>
+  <%= form_with url: weather_service_show_path, method: :get do |f| %>
+    <%= f.label :zip, "Zip Code" %>
+    <%= f.text_field :zip, placeholder: "Enter zip code" %>
+    <%= f.submit "Get Forecast" %>
+  <% end %>
+</div>
